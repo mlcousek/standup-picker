@@ -1,19 +1,9 @@
 name: Standup presenter
 
 on:
-  schedule:
-    # GitHub cron is UTC and GitHub often starts scheduled jobs late (sometimes hours),
-    # especially on the hour. So: off-peak minutes, several attempts, and the gate below
-    # accepts any start between 10:00 and 13:00 Prague time. The first attempt of the day
-    # posts; a tag "posted-YYYY-MM-DD" makes sure later attempts do nothing.
-    - cron: '7 8 * * 1-4'
-    - cron: '37 8 * * 1-4'
-    - cron: '7 9 * * 1-4'
-    - cron: '37 9 * * 1-4'
-    - cron: '7 10 * * 1-4'
-    - cron: '37 10 * * 1-4'
-    - cron: '7 11 * * 1-4'
-  workflow_dispatch: {}   # lets you press "Run workflow" manually (always posts)
+  # The Cloudflare Worker (worker/) posts on schedule. This workflow is the manual backup:
+  # press "Run workflow" in the Actions tab to post a presenter by hand.
+  workflow_dispatch: {}
 
 permissions:
   contents: write         # needed only to push the daily "posted" tag
